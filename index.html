@@ -13,7 +13,7 @@
     h1 { font-size:28px; } h2 { font-size:20px; margin-top:28px; } h3 { font-size:16px; }
     p,li { line-height:1.55; }
     .muted { color:var(--muted); }
-    .app { display:grid; grid-template-columns:250px 1fr; min-height:100vh; }
+    .app { display:grid; grid-template-columns:250px minmax(0,1fr); min-height:100vh; }
     .sidebar { background:linear-gradient(180deg,var(--accent-2),var(--accent)); color:#fff; padding:24px 18px; display:flex; flex-direction:column; gap:24px; }
     .brand { display:flex; flex-direction:column; gap:4px; }
     .brand-kicker { letter-spacing:.08em; text-transform:uppercase; font-size:12px; color:var(--gold); margin:0; }
@@ -23,6 +23,7 @@
     .sidebar nav a.active, .sidebar nav a:hover { background:rgba(255,255,255,.14); }
     .sidebar-user { margin-top:auto; display:flex; flex-direction:column; gap:4px; font-size:14px; }
     .sidebar-user a { padding-left:0; color:var(--gold); }
+    .content, main, .chart-card, .chart, .table-wrap { min-width:0; }
     .content { padding:24px; }
     .topbar { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin-bottom:18px; }
     .topbar-meta { display:flex; flex-direction:column; gap:4px; color:var(--muted); font-size:13px; text-align:right; }
@@ -53,6 +54,20 @@
     .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
     input,select,button,.btn { padding:10px 12px; border:1px solid var(--line); background:#fff; border-radius:8px; font:inherit; }
     button,.btn { background:var(--accent); color:#fff; border-color:var(--accent); text-decoration:none; display:inline-block; cursor:pointer; }
+    .chart-section h2 { margin-top:8px; }
+    .chart-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:12px 0 8px; }
+    .chart-card { margin-bottom:0; }
+    .chart-card h3 { margin-bottom:6px; }
+    .chart-wide { grid-column:1 / -1; }
+    .chart-note { margin:0 0 10px; color:var(--muted); font-size:13px; }
+    .chart { width:100%; min-height:220px; }
+    .chart svg { display:block; width:100%; max-width:100%; height:auto; }
+    .chart-donut { min-height:240px; display:grid; place-items:center; }
+    .chart-legend { display:flex; flex-wrap:wrap; gap:12px 16px; margin-top:10px; color:var(--muted); font-size:13px; }
+    .chart-legend span { display:inline-flex; align-items:center; gap:6px; }
+    .swatch { width:12px; height:12px; border-radius:3px; display:inline-block; }
+    .swatch.ok { background:var(--ok); } .swatch.warn { background:#d4a017; } .swatch.bad { background:var(--bad); }
+    .swatch.accent { background:var(--accent); } .swatch.pending { background:#b7c4d0; }
     .month-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
     .month { padding:12px; border-radius:12px; display:flex; flex-direction:column; gap:4px; }
     .month.done { border-color:#b7dec8; } .month.pending { opacity:.75; }
@@ -68,7 +83,8 @@
     .hint p { margin:6px 0 0; }
     code { background:#eef3f8; padding:1px 6px; border-radius:4px; }
     @media (max-width:900px) {
-      .app,.login-panel,.hero,.kpi-grid,.source-grid,.split,.stats,.month-grid { grid-template-columns:1fr; }
+      .app,.login-panel,.hero,.kpi-grid,.source-grid,.split,.stats,.month-grid,.chart-grid { grid-template-columns:1fr; }
+      .chart-wide { grid-column:auto; }
       .app { display:block; } .sidebar { min-height:auto; }
       .topbar,.hero { flex-direction:column; } .topbar-meta { text-align:left; }
       .month-grid { grid-template-columns:repeat(3,1fr); }
@@ -249,6 +265,20 @@
       const tree=PORTAL.smart_tree.map(row=>`<tr><td>${h(row.fasa)}</td><td>${h(row.wajaran)}%</td><td>${h(row.mula)}</td><td>${h(row.tamat)}</td></tr>`).join("");
       const psp=PORTAL.psp.map(row=>`<tr><td>${h(row.peringkat)}</td><td>${h(row.wajaran)}%</td><td class="ok">${h(row.status)}</td></tr>`).join("");
       return `<div class="callout">Data Januari–September 2026 diambil daripada slaid dalaman KPI JPM. Oktober–Disember masih menunggu kemas kini rasmi. Purata lapan skor ialah 95.95%.</div>
+        <section class="chart-section">
+          <h2>Carta progress KPI</h2>
+          <p class="muted">Carta di bawah menggunakan skor rasmi Januari–September 2026. Pegawai boleh nampak KPI yang sudah capai sasaran dan yang masih perlu tindakan.</p>
+          <div class="chart-grid">
+            <article class="card chart-card chart-wide"><h3>Skor lapan KPI berbanding sasaran 100%</h3><p class="chart-note">Hijau: 100% atau lebih. Kuning: 90%–99.99%. Merah: bawah 90%. Garis putus-putus ialah sasaran 100%.</p><div id="chart-kpi-skor" class="chart" role="img" aria-label="Carta palang skor lapan KPI 2026"></div><div class="chart-legend"><span><i class="swatch ok"></i>On target / melebihi</span><span><i class="swatch warn"></i>Hampir sasaran</span><span><i class="swatch bad"></i>Di bawah 90%</span></div></article>
+            <article class="card chart-card"><h3>Status pencapaian KPI</h3><p class="chart-note">5 KPI on target atau melebihi, 3 KPI masih di bawah sasaran.</p><div id="chart-kpi-status" class="chart chart-donut" role="img" aria-label="Carta status pencapaian KPI"></div></article>
+            <article class="card chart-card"><h3>Skor keseluruhan Januari–September</h3><p class="chart-note">Purata lapan KPI ialah 95.95%. Oktober–Disember belum dikemas kini.</p><div id="chart-skor-keseluruhan" class="chart chart-donut" role="img" aria-label="Carta skor keseluruhan KPI"></div></article>
+            <article class="card chart-card chart-wide"><h3>Aduan awam mengikut bulan</h3><p class="chart-note">Januari–September: semua aduan selesai dalam 14 hari. Oktober–Disember masih menunggu kemas kini rasmi.</p><div id="chart-aduan" class="chart" role="img" aria-label="Carta aduan awam mengikut bulan"></div><div class="chart-legend"><span><i class="swatch accent"></i>Aduan selesai ≤14 hari</span><span><i class="swatch pending"></i>Belum dikemas kini</span></div></article>
+            <article class="card chart-card chart-wide"><h3>Prestasi belanja sehingga 30 September 2026</h3><p class="chart-note">Sasaran KPI ialah sekurang-kurangnya 95% peruntukan dibelanjakan. Garis putus-putus menanda sasaran itu.</p><div id="chart-bajet" class="chart" role="img" aria-label="Carta prestasi belanja mengikut peruntukan"></div></article>
+            <article class="card chart-card chart-wide"><h3>Smart Tree Inventory</h3><p class="chart-note">Wajaran fasa projek yang telah siap 100% pada 22 September 2026.</p><div id="chart-smart-tree" class="chart" role="img" aria-label="Carta wajaran fasa Smart Tree Inventory"></div></article>
+            <article class="card chart-card chart-wide"><h3>PSP DBKL 2026–2030</h3><p class="chart-note">Ketiga-tiga peringkat laporan penyediaan pelan telah selesai.</p><div id="chart-psp" class="chart" role="img" aria-label="Carta status peringkat PSP"></div></article>
+          </div>
+        </section>
+        <h2>Jadual skor KPI</h2>
         <div class="table-wrap"><table><thead><tr><th>No</th><th>KPI</th><th>Sasaran</th><th>Aktual</th><th>Skor</th><th>Kekerapan</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>${detailHtml}
         <h2>Aduan awam mengikut bulan</h2><div class="month-grid">${months}</div>
         <h2>Prestasi bajet sehingga 30 September 2026</h2><div class="table-wrap"><table><thead><tr><th>Perkara</th><th>Asal</th><th>Pindaan</th><th>Belanja</th><th>%</th><th>Baki</th></tr></thead><tbody>${bajet}</tbody></table></div>
@@ -279,6 +309,98 @@
         <div class="source-grid">${PORTAL.sumber_rasmi.map(src=>`<article class="card"><h3>${h(src.tajuk)}</h3><p>${h(src.guna)}</p><p><a href="${h(src.url)}" target="_blank" rel="noopener">${h(src.url)}</a></p></article>`).join("")}</div>`;
     }
 
+    function svgEl(name, attrs){
+      const el=document.createElementNS("http://www.w3.org/2000/svg", name);
+      Object.keys(attrs||{}).forEach(function(key){ el.setAttribute(key, attrs[key]); });
+      return el;
+    }
+    function clearNode(node){ while(node && node.firstChild) node.removeChild(node.firstChild); }
+    function scoreColor(score){ if(score>=100) return "#1f6b45"; if(score<90) return "#9b2335"; return "#d4a017"; }
+    function renderHorizontalBars(container, rows, options){
+      if(!container) return;
+      clearNode(container);
+      const max=options.max||100, target=options.target, width=760, left=options.left||150, right=70, top=18, rowH=36;
+      const height=top+rows.length*rowH+28, plotW=width-left-right;
+      const svg=svgEl("svg",{viewBox:"0 0 "+width+" "+height, role:"presentation"});
+      rows.forEach(function(row, index){
+        const y=top+index*rowH, value=Math.max(0, Number(row.value)||0), barW=Math.min(plotW, (value/max)*plotW);
+        const label=svgEl("text",{x:left-10, y:y+18, "text-anchor":"end", fill:"#16324a", "font-size":"12"});
+        label.textContent=row.label; svg.appendChild(label);
+        svg.appendChild(svgEl("rect",{x:left, y:y+6, width:plotW, height:16, rx:8, fill:"#e6eef5"}));
+        svg.appendChild(svgEl("rect",{x:left, y:y+6, width:barW, height:16, rx:8, fill:row.color||"#0b4f86"}));
+        const valueText=svgEl("text",{x:left+plotW+8, y:y+18, fill:"#16324a", "font-size":"12", "font-weight":"700"});
+        valueText.textContent=row.valueLabel||(value.toFixed(2)+"%"); svg.appendChild(valueText);
+      });
+      if(typeof target==="number"){
+        const tx=left+(target/max)*plotW;
+        svg.appendChild(svgEl("line",{x1:tx, y1:8, x2:tx, y2:height-18, stroke:"#0b4f86", "stroke-dasharray":"4 4", "stroke-width":"1.5"}));
+        const tLabel=svgEl("text",{x:tx, y:height-4, "text-anchor":"middle", fill:"#5b6f82", "font-size":"11"});
+        tLabel.textContent="Sasaran "+target+"%"; svg.appendChild(tLabel);
+      }
+      container.appendChild(svg);
+    }
+    function polar(cx, cy, r, angle){ const rad=((angle-90)*Math.PI)/180; return {x:cx+r*Math.cos(rad), y:cy+r*Math.sin(rad)}; }
+    function arcPath(cx, cy, r, start, end){ const s=polar(cx,cy,r,end), e=polar(cx,cy,r,start), large=end-start<=180?"0":"1"; return ["M",s.x,s.y,"A",r,r,0,large,0,e.x,e.y].join(" "); }
+    function renderDonut(container, segments, centerTitle, centerSub){
+      if(!container) return;
+      clearNode(container);
+      const cx=120, cy=112, radius=72, svg=svgEl("svg",{viewBox:"0 0 240 230", role:"presentation"});
+      const total=segments.reduce(function(sum, item){ return sum+item.value; },0)||1;
+      let angle=0;
+      svg.appendChild(svgEl("circle",{cx:cx, cy:cy, r:radius, fill:"none", stroke:"#e6eef5", "stroke-width":"22"}));
+      segments.forEach(function(item){
+        const sweep=(item.value/total)*360; if(sweep<=0) return;
+        const end=angle+sweep;
+        if(sweep>=359.9) svg.appendChild(svgEl("circle",{cx:cx, cy:cy, r:radius, fill:"none", stroke:item.color, "stroke-width":"22"}));
+        else svg.appendChild(svgEl("path",{d:arcPath(cx,cy,radius,angle,end), fill:"none", stroke:item.color, "stroke-width":"22"}));
+        angle=end;
+      });
+      const title=svgEl("text",{x:cx, y:cy-2, "text-anchor":"middle", fill:"#16324a", "font-size":"22", "font-weight":"700"});
+      title.textContent=centerTitle; svg.appendChild(title);
+      const sub=svgEl("text",{x:cx, y:cy+18, "text-anchor":"middle", fill:"#5b6f82", "font-size":"11"});
+      sub.textContent=centerSub; svg.appendChild(sub);
+      let legendX=18;
+      segments.forEach(function(item){
+        svg.appendChild(svgEl("rect",{x:legendX, y:199, width:10, height:10, rx:2, fill:item.color}));
+        const text=svgEl("text",{x:legendX+14, y:208, fill:"#5b6f82", "font-size":"11"});
+        text.textContent=item.label; svg.appendChild(text); legendX+=110;
+      });
+      container.appendChild(svg);
+    }
+    function renderColumnChart(container, rows){
+      if(!container) return;
+      clearNode(container);
+      const width=760, height=280, left=36, right=16, top=20, bottom=42, plotW=width-left-right, plotH=height-top-bottom;
+      let max=1; rows.forEach(function(row){ if(row.value!==null && row.value>max) max=row.value; });
+      max=Math.ceil(max/10)*10;
+      const svg=svgEl("svg",{viewBox:"0 0 "+width+" "+height, role:"presentation"});
+      const gap=plotW/rows.length, barW=Math.min(36, gap*0.55);
+      [0,0.5,1].forEach(function(step){
+        const y=top+plotH-step*plotH;
+        svg.appendChild(svgEl("line",{x1:left, y1:y, x2:width-right, y2:y, stroke:"#d5e0ea", "stroke-width":"1"}));
+        const tick=svgEl("text",{x:left-6, y:y+4, "text-anchor":"end", fill:"#5b6f82", "font-size":"11"});
+        tick.textContent=String(Math.round(max*step)); svg.appendChild(tick);
+      });
+      rows.forEach(function(row, index){
+        const x=left+index*gap+(gap-barW)/2, pending=row.value===null, value=pending?max*0.12:row.value, hgt=(value/max)*plotH, y=top+plotH-hgt;
+        svg.appendChild(svgEl("rect",{x:x, y:y, width:barW, height:hgt, rx:6, fill:pending?"#b7c4d0":"#0b4f86"}));
+        if(!pending){ const val=svgEl("text",{x:x+barW/2, y:y-6, "text-anchor":"middle", fill:"#16324a", "font-size":"11", "font-weight":"700"}); val.textContent=String(row.value); svg.appendChild(val); }
+        const label=svgEl("text",{x:x+barW/2, y:height-16, "text-anchor":"middle", fill:"#5b6f82", "font-size":"12"});
+        label.textContent=row.label; svg.appendChild(label);
+      });
+      container.appendChild(svg);
+    }
+    function renderKpiCharts(){
+      const shortNames={1:"Kursus 5 hari",2:"Aduan 14 hari",3:"Prestasi belanja",4:"Bayaran PB1.4",5:"Aset alih",6:"IT Hygiene",7:"Smart Tree",8:"PSP 2026–2030"};
+      renderHorizontalBars(document.getElementById("chart-kpi-skor"), PORTAL.kpi.map(function(item){ return {label:"KPI "+item.no+" · "+(shortNames[item.no]||item.nama), value:item.skor, color:scoreColor(item.skor)}; }), {max:100, target:100, left:168});
+      renderDonut(document.getElementById("chart-kpi-status"), [{label:PORTAL.ringkasan.on_target+" on target", value:PORTAL.ringkasan.on_target, color:"#1f6b45"},{label:PORTAL.ringkasan.di_bawah+" di bawah", value:PORTAL.ringkasan.di_bawah, color:"#9b2335"}], String(PORTAL.ringkasan.on_target+PORTAL.ringkasan.di_bawah), "KPI dipantau");
+      renderDonut(document.getElementById("chart-skor-keseluruhan"), [{label:"Skor dicapai", value:PORTAL.meta.skor_keseluruhan, color:"#0b4f86"},{label:"Jurang ke 100%", value:Math.max(0,100-PORTAL.meta.skor_keseluruhan), color:"#e6eef5"}], Number(PORTAL.meta.skor_keseluruhan).toFixed(2)+"%", "Purata 8 KPI");
+      renderColumnChart(document.getElementById("chart-aduan"), PORTAL.aduan_bulanan.map(function(row){ return {label:row.bulan, value:row.status==="lengkap"?Number(row.selesai):null}; }));
+      renderHorizontalBars(document.getElementById("chart-bajet"), PORTAL.bajet.baris.filter(function(row){ return row.perkara!=="Pembangunan (subjumlah)"; }).map(function(row){ return {label:row.perkara==="Jumlah A+B"?"Jumlah keseluruhan":row.perkara, value:row.pct, color:row.pct>=95?"#1f6b45":"#9b2335"}; }), {max:100, target:95, left:150});
+      renderHorizontalBars(document.getElementById("chart-smart-tree"), PORTAL.smart_tree.map(function(row){ return {label:row.fasa, value:Number(row.wajaran), valueLabel:row.wajaran+"%", color:"#1f6b45"}; }), {max:40, left:140});
+      renderHorizontalBars(document.getElementById("chart-psp"), PORTAL.psp.map(function(row){ return {label:row.peringkat.indexOf("Awal")!==-1?"Laporan awal":(row.peringkat.indexOf("Interim")!==-1?"Laporan interim":"Laporan akhir"), value:Number(row.wajaran), valueLabel:row.wajaran+"%", color:"#1f6b45"}; }), {max:40, left:150});
+    }
+
     function renderApp(){
       const user=currentUser();
       if(!user){ renderLogin(); return; }
@@ -294,6 +416,7 @@
       document.getElementById("logout-link").addEventListener("click", function(event){ event.preventDefault(); sessionStorage.removeItem("kpi_user"); location.hash=""; renderLogin(); });
       const filter=document.getElementById("audit-filter");
       if(filter){ filter.addEventListener("submit", function(event){ event.preventDefault(); const params=new URLSearchParams(); if(filter.q.value.trim()) params.set("q", filter.q.value.trim()); if(filter.jenis.value) params.set("jenis", filter.jenis.value); location.hash="audit"+(params.toString()?"?"+params.toString():""); }); }
+      if(page==="kpi") renderKpiCharts();
     }
 
     window.addEventListener("hashchange", renderApp);
