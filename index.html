@@ -16,17 +16,39 @@
     .app { display:grid; grid-template-columns:250px minmax(0,1fr); min-height:100vh; }
     .sidebar { background:linear-gradient(180deg,var(--accent-2),var(--accent)); color:#fff; padding:24px 18px; display:flex; flex-direction:column; gap:24px; }
     .brand { display:flex; flex-direction:column; gap:4px; }
+    .sidebar-logo { width:72px; height:auto; background:#fff; border-radius:12px; padding:6px; margin-bottom:8px; }
     .brand-kicker { letter-spacing:.08em; text-transform:uppercase; font-size:12px; color:var(--gold); margin:0; }
     .brand strong { font-size:20px; }
     .sidebar nav { display:flex; flex-direction:column; gap:6px; }
-    .sidebar nav a, .sidebar-user a { color:#fff; text-decoration:none; padding:10px 12px; border-radius:8px; }
+    .sidebar nav a { color:#fff; text-decoration:none; padding:10px 12px; border-radius:8px; }
     .sidebar nav a.active, .sidebar nav a:hover { background:rgba(255,255,255,.14); }
-    .sidebar-user { margin-top:auto; display:flex; flex-direction:column; gap:4px; font-size:14px; }
-    .sidebar-user a { padding-left:0; color:var(--gold); }
     .content, main, .chart-card, .chart, .table-wrap { min-width:0; }
-    .content { padding:24px; }
+    .content { padding:24px; position:relative; }
     .topbar { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin-bottom:18px; }
-    .topbar-meta { display:flex; flex-direction:column; gap:4px; color:var(--muted); font-size:13px; text-align:right; }
+    .topbar-meta { display:flex; flex-wrap:wrap; gap:8px 14px; color:var(--muted); font-size:13px; margin-top:6px; }
+    .user-tools { display:flex; align-items:flex-start; gap:10px; margin-left:auto; }
+    .tool-wrap { position:relative; }
+    .icon-btn { position:relative; width:42px; height:42px; padding:0; display:grid; place-items:center; background:#fff; color:var(--accent); border:1px solid var(--line); border-radius:12px; }
+    .icon-btn svg { width:22px; height:22px; }
+    .icon-btn[aria-expanded="true"] { background:#e8f2fb; }
+    .badge { position:absolute; top:-6px; right:-6px; min-width:18px; height:18px; padding:0 5px; border-radius:999px; background:var(--bad); color:#fff; font-size:11px; line-height:18px; text-align:center; }
+    .tool-panel { position:absolute; top:calc(100% + 8px); right:0; width:min(360px, calc(100vw - 32px)); background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); z-index:20; }
+    .tool-panel-head { display:flex; justify-content:space-between; gap:8px; align-items:center; padding:12px 14px; border-bottom:1px solid var(--line); }
+    .text-btn { background:transparent; color:var(--accent); border:0; padding:0; font-size:12px; }
+    .tool-list { max-height:360px; overflow:auto; }
+    .tool-item { display:block; padding:12px 14px; border-bottom:1px solid var(--line); color:inherit; text-decoration:none; }
+    .tool-item:last-child { border-bottom:0; }
+    .tool-item span, .tool-item p { display:block; color:var(--muted); font-size:13px; margin:4px 0 0; }
+    .tool-item.unread { background:#f4f9fd; }
+    .tool-item.unread strong::after { content:""; display:inline-block; width:8px; height:8px; margin-left:6px; border-radius:50%; background:var(--bad); }
+    .user-chip { display:flex; gap:10px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:14px; padding:8px 12px; min-width:190px; }
+    .user-chip strong, .user-chip span, .user-chip a { display:block; }
+    .user-chip span { color:var(--muted); font-size:13px; }
+    .user-chip a { margin-top:4px; font-size:13px; }
+    .avatar { width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:var(--accent); color:#fff; font-weight:700; flex:0 0 auto; }
+    .toast { position:fixed; top:18px; right:18px; z-index:40; max-width:min(360px, calc(100vw - 32px)); background:#fff; border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:12px; box-shadow:var(--shadow); padding:12px 14px; }
+    .toast strong { display:block; margin-bottom:4px; }
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
     .hero,.card,.stat,.login-card,.month,table { background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow); }
     .hero { display:flex; justify-content:space-between; gap:20px; padding:22px; border-radius:16px; }
     .score-ring { min-width:140px; border-radius:50%; width:140px; height:140px; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#e8f2fb; color:var(--accent); }
@@ -75,6 +97,8 @@
     .footer { margin-top:28px; color:var(--muted); font-size:13px; }
     .login-body { min-height:100vh; display:grid; place-items:center; background:linear-gradient(135deg,#0a3558,#0b4f86 55%,#1d6aa3); padding:24px; }
     .login-panel { width:min(920px,100%); display:grid; grid-template-columns:1.1fr .9fr; gap:24px; color:#fff; }
+    .login-logo-wrap { display:inline-flex; background:#fff; border-radius:16px; padding:10px; margin-bottom:16px; }
+    .login-logo { display:block; width:auto; height:128px; }
     .login-brand h1 { font-size:34px; }
     .login-card { color:var(--ink); padding:24px; border-radius:16px; display:flex; flex-direction:column; gap:12px; }
     .login-card label { display:flex; flex-direction:column; gap:6px; font-size:14px; }
@@ -86,7 +110,15 @@
       .app,.login-panel,.hero,.kpi-grid,.source-grid,.split,.stats,.month-grid,.chart-grid { grid-template-columns:1fr; }
       .chart-wide { grid-column:auto; }
       .app { display:block; } .sidebar { min-height:auto; }
-      .topbar,.hero { flex-direction:column; } .topbar-meta { text-align:left; }
+      .topbar,.hero { flex-direction:column; }
+      .user-tools { width:100%; flex-wrap:wrap; justify-content:flex-end; }
+      .user-chip { flex:1 1 220px; }
+      .sidebar { padding:14px 16px; gap:12px; flex-direction:row; flex-wrap:wrap; align-items:center; }
+      .brand { flex:1 1 180px; }
+      .sidebar-logo { width:52px; margin-bottom:0; }
+      .sidebar nav { flex-direction:row; flex-wrap:wrap; width:100%; }
+      .tool-panel { position:fixed; top:12px; right:12px; left:12px; width:auto; max-height:calc(100vh - 24px); }
+      .tool-list { max-height:calc(100vh - 90px); }
       .month-grid { grid-template-columns:repeat(3,1fr); }
     }
   </style>
@@ -202,6 +234,7 @@
       document.getElementById("root").innerHTML=`
         <section class="login-panel">
           <div class="login-brand">
+            <div class="login-logo-wrap"><img class="login-logo" src="dbkl-logo.png" alt="Logo Dewan Bandaraya Kuala Lumpur" onerror="this.onerror=null;this.src='https://www.dbkl.gov.my/images/v2/dbkl-logo.png'"></div>
             <p class="brand-kicker">Dewan Bandaraya Kuala Lumpur</p>
             <h1>Portal KPI dan Audit 2026</h1>
             <p>Kemudahan pegawai dan staf Jabatan Pengurusan Maklumat untuk melihat progress KPI serta status audit sepanjang tahun 2026.</p>
@@ -228,21 +261,166 @@
       });
     }
 
+    function userInitials(nama){
+      const parts=String(nama||"").trim().split(/\s+/).filter(Boolean);
+      let letters="";
+      for(const part of parts){ letters+=part.charAt(0).toUpperCase(); if(letters.length>=2) break; }
+      return letters||"JP";
+    }
+    function staffUpdates(){
+      const updated=PORTAL.meta.dikemas_kini||"";
+      const notices=[], mails=[];
+      PORTAL.kpi.forEach(function(item){
+        if(Number(item.skor)>=100) return;
+        const id="kpi-"+item.no;
+        const title="KPI "+item.no+" di bawah sasaran";
+        const body=item.nama+": "+Number(item.skor).toFixed(2)+"%. "+item.tindakan;
+        const href="#kpi?no="+item.no;
+        notices.push({id:id,tajuk:title,isi:body,masa:updated,href:href});
+        mails.push({id:"mail-"+id,dari:"Urus setia KPI",tajuk:title,isi:body,masa:updated,href:href});
+      });
+      const pending=PORTAL.aduan_bulanan.filter(function(row){ return row.status!=="lengkap"; }).map(function(row){ return row.bulan; });
+      if(pending.length){
+        const body="Angka aduan "+pending.join(", ")+" 2026 belum dikemas kini pada slaid KPI.";
+        notices.push({id:"aduan-pending",tajuk:"Aduan Oktober–Disember belum dikemas kini",isi:body,masa:updated,href:"#kpi"});
+        mails.push({id:"mail-aduan-pending",dari:"Urus setia KPI",tajuk:"Aduan Oktober–Disember belum dikemas kini",isi:body,masa:updated,href:"#kpi"});
+      }
+      PORTAL.audit_2026.forEach(function(row){
+        const status=String(row.status||"").toLowerCase();
+        if(!status.includes("rujuk") && !status.includes("belum")) return;
+        const id="audit-"+row.id;
+        const body=row.aktiviti+". "+row.catatan;
+        notices.push({id:id,tajuk:"Audit perlu dirujuk",isi:body,masa:row.tarikh||updated,href:"#audit"});
+        mails.push({id:"mail-"+id,dari:"Urus setia Audit",tajuk:row.aktiviti||"Rekod audit",isi:body,masa:row.tarikh||updated,href:"#audit"});
+      });
+      return {notices:notices, mails:mails};
+    }
+    function toolItems(kind, rows){
+      if(!rows.length) return '<p class="muted">Tiada '+(kind==="mail"?"mesej":"notifikasi")+' baharu.</p>';
+      return rows.map(function(item){
+        const meta=kind==="mail"?h(item.dari)+" · "+h(item.masa):h(item.masa);
+        return '<a class="tool-item" href="'+h(item.href)+'" data-item="'+kind+'" data-id="'+h(item.id)+'"><strong>'+h(item.tajuk)+'</strong><span>'+meta+'</span><p>'+h(item.isi)+'</p></a>';
+      }).join("");
+    }
     function layout(user, title, active, body){
       const meta=PORTAL.meta;
-      return `<div class="app"><aside class="sidebar"><div class="brand"><span class="brand-kicker">DBKL · JPM</span><strong>Portal KPI &amp; Audit</strong><span>Tahun 2026</span></div>
+      const updates=staffUpdates();
+      return `<div class="app"><aside class="sidebar"><div class="brand"><img class="sidebar-logo" src="dbkl-logo.png" alt="Logo Dewan Bandaraya Kuala Lumpur" onerror="this.onerror=null;this.src='https://www.dbkl.gov.my/images/v2/dbkl-logo.png'"><span class="brand-kicker">DBKL · JPM</span><strong>Portal KPI &amp; Audit</strong><span>Tahun 2026</span></div>
         <nav>
           <a class="${active==="dashboard"?"active":""}" href="#dashboard">Papan pemuka</a>
           <a class="${active==="kpi"?"active":""}" href="#kpi">Progress KPI</a>
           <a class="${active==="audit"?"active":""}" href="#audit">Audit 2026</a>
           <a class="${active==="sumber"?"active":""}" href="#sumber">Sumber rasmi</a>
         </nav>
-        <div class="sidebar-user"><strong>${h(user.nama)}</strong><span>${h(user.jawatan)}</span><span>No. Gaji ${h(user.no_gaji)}</span><a href="#" id="logout-link">Log keluar</a></div>
-      </aside><div class="content"><header class="topbar"><div><p class="muted">${h(meta.organisasi)}</p><h1>${h(title)}</h1></div>
-        <div class="topbar-meta"><span>Laporan ${h(meta.tempoh_laporan)}</span><span>Dikemas kini ${h(meta.dikemas_kini)}</span></div></header>
+      </aside><div class="content"><header class="topbar"><div><p class="muted">${h(meta.organisasi)}</p><h1>${h(title)}</h1>
+        <div class="topbar-meta"><span>Laporan ${h(meta.tempoh_laporan)}</span><span>Dikemas kini ${h(meta.dikemas_kini)}</span></div></div>
+        <div class="user-tools" data-user-tools>
+          <div class="tool-wrap">
+            <button type="button" class="icon-btn" data-panel="mail" aria-expanded="false" aria-controls="mail-panel" title="Peti masuk">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span class="sr-only">Peti masuk</span><span class="badge" data-badge="mail" hidden>0</span>
+            </button>
+            <div class="tool-panel" id="mail-panel" data-panel-box="mail" hidden>
+              <div class="tool-panel-head"><strong>Peti masuk</strong><button type="button" class="text-btn" data-mark-all="mail">Tanda semua dibaca</button></div>
+              <div class="tool-list">${toolItems("mail", updates.mails)}</div>
+            </div>
+          </div>
+          <div class="tool-wrap">
+            <button type="button" class="icon-btn" data-panel="notice" aria-expanded="false" aria-controls="notice-panel" title="Notifikasi">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2H4.5L6 16z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span class="sr-only">Notifikasi</span><span class="badge" data-badge="notice" hidden>0</span>
+            </button>
+            <div class="tool-panel" id="notice-panel" data-panel-box="notice" hidden>
+              <div class="tool-panel-head"><strong>Notifikasi</strong><button type="button" class="text-btn" data-mark-all="notice">Tanda semua dibaca</button></div>
+              <div class="tool-list">${toolItems("notice", updates.notices)}</div>
+            </div>
+          </div>
+          <div class="user-chip">
+            <span class="avatar" aria-hidden="true">${h(userInitials(user.nama))}</span>
+            <div><strong>${h(user.nama)}</strong><span>${h(user.jawatan)}</span><span>No. Gaji ${h(user.no_gaji)}</span><a href="#" id="logout-link">Log keluar</a></div>
+          </div>
+        </div></header>
+        <div class="toast" data-toast hidden></div>
         <main>${body}</main>
         <footer class="footer">Portal staf untuk progress KPI dan audit. Rujukan: <a href="https://intranet.dbkl.gov.my" target="_blank" rel="noopener">Portal Intranet DBKL</a> dan <a href="https://www.dbkl.gov.my" target="_blank" rel="noopener">dbkl.gov.my</a>.</footer>
       </div></div>`;
+    }
+    let userToolsDocBound=false;
+    function currentTools(){ return document.querySelector("[data-user-tools]"); }
+    function closeUserPanels(){
+      const tools=currentTools();
+      if(!tools) return;
+      tools.querySelectorAll("[data-panel-box]").forEach(function(panel){ panel.hidden=true; });
+      tools.querySelectorAll("[data-panel]").forEach(function(button){ button.setAttribute("aria-expanded","false"); });
+    }
+    function bindUserTools(user){
+      const tools=currentTools();
+      if(!tools) return;
+      const storageKey="kpi_read_"+user.no_gaji;
+      function readState(){ try{ return JSON.parse(localStorage.getItem(storageKey)||"{}")||{}; }catch(err){ return {}; } }
+      function saveState(state){ localStorage.setItem(storageKey, JSON.stringify(state)); }
+      function items(kind){ return Array.prototype.slice.call(tools.querySelectorAll('[data-item="'+kind+'"]')); }
+      function refresh(){
+        const state=readState();
+        ["mail","notice"].forEach(function(kind){
+          let unread=0;
+          items(kind).forEach(function(item){
+            const isUnread=!state[kind+":"+item.getAttribute("data-id")];
+            item.classList.toggle("unread", isUnread);
+            if(isUnread) unread+=1;
+          });
+          const badge=tools.querySelector('[data-badge="'+kind+'"]');
+          if(!badge) return;
+          badge.hidden=unread===0;
+          badge.textContent=String(unread);
+        });
+      }
+      tools.querySelectorAll("[data-panel]").forEach(function(button){
+        button.addEventListener("click", function(event){
+          event.stopPropagation();
+          const kind=button.getAttribute("data-panel");
+          const panel=tools.querySelector('[data-panel-box="'+kind+'"]');
+          const open=panel && panel.hidden;
+          closeUserPanels();
+          if(panel && open){ panel.hidden=false; button.setAttribute("aria-expanded","true"); }
+        });
+      });
+      tools.querySelectorAll("[data-item]").forEach(function(item){
+        item.addEventListener("click", function(){
+          const state=readState();
+          state[item.getAttribute("data-item")+":"+item.getAttribute("data-id")]=true;
+          saveState(state);
+        });
+      });
+      tools.querySelectorAll("[data-mark-all]").forEach(function(button){
+        button.addEventListener("click", function(event){
+          event.preventDefault();
+          event.stopPropagation();
+          const kind=button.getAttribute("data-mark-all");
+          const state=readState();
+          items(kind).forEach(function(item){ state[kind+":"+item.getAttribute("data-id")]=true; });
+          saveState(state);
+          refresh();
+        });
+      });
+      if(!userToolsDocBound){
+        userToolsDocBound=true;
+        document.addEventListener("click", function(event){
+          const live=currentTools();
+          if(live && !live.contains(event.target)) closeUserPanels();
+        });
+        document.addEventListener("keydown", function(event){ if(event.key==="Escape") closeUserPanels(); });
+      }
+      refresh();
+      const toast=document.querySelector("[data-toast]");
+      const firstNotice=items("notice").find(function(item){ return item.classList.contains("unread"); });
+      if(toast && firstNotice && !sessionStorage.getItem("kpi_toast_"+user.no_gaji)){
+        toast.hidden=false;
+        toast.innerHTML="<strong>Notifikasi baharu</strong><span></span>";
+        toast.querySelector("span").textContent=firstNotice.querySelector("strong").textContent;
+        sessionStorage.setItem("kpi_toast_"+user.no_gaji, "1");
+        setTimeout(function(){ toast.hidden=true; }, 5000);
+      }
     }
 
     function renderDashboard(){
@@ -413,6 +591,7 @@
       if(page==="sumber") body=renderSumber();
       document.getElementById("root").innerHTML=layout(user, titles[page], page, body);
       document.title=titles[page]+" · "+PORTAL.meta.tajuk;
+      bindUserTools(user);
       document.getElementById("logout-link").addEventListener("click", function(event){ event.preventDefault(); sessionStorage.removeItem("kpi_user"); location.hash=""; renderLogin(); });
       const filter=document.getElementById("audit-filter");
       if(filter){ filter.addEventListener("submit", function(event){ event.preventDefault(); const params=new URLSearchParams(); if(filter.q.value.trim()) params.set("q", filter.q.value.trim()); if(filter.jenis.value) params.set("jenis", filter.jenis.value); location.hash="audit"+(params.toString()?"?"+params.toString():""); }); }
