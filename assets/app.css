@@ -115,6 +115,8 @@ p, li { line-height: 1.55; }
   align-items: center;
   gap: 12px;
   overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
   background: #fff8e8;
   border: 1px solid #ead7a4;
   border-radius: 12px;
@@ -127,7 +129,7 @@ p, li { line-height: 1.55; }
   color: var(--warn);
   text-transform: uppercase;
 }
-.ticker-track { overflow: hidden; flex: 1; }
+.ticker-track { overflow: hidden; flex: 1; min-width: 0; }
 .ticker-track p {
   margin: 0;
   white-space: nowrap;
@@ -179,7 +181,7 @@ p, li { line-height: 1.55; }
 .toggle-row small { display: block; color: var(--muted); }
 .btn-secondary { background: #fff; color: var(--accent); }
 .search-results { display: grid; gap: 12px; margin-top: 16px; }
-.login-shell { width: min(1080px, 100%); max-width: 100%; }
+.login-shell { width: min(1080px, 100%); max-width: 100%; min-width: 0; }
 .login-top {
   display: flex;
   flex-wrap: wrap;
@@ -187,6 +189,8 @@ p, li { line-height: 1.55; }
   justify-content: space-between;
   align-items: center;
   margin-bottom: 12px;
+  min-width: 0;
+  max-width: 100%;
 }
 .login-top .portal-search { max-width: none; flex: 1 1 260px; }
 .login-body .lang-switch a { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.28); }
@@ -440,13 +444,15 @@ button, .btn {
 .footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
 .login-body {
   min-height: 100vh;
+  width: 100%;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   background: linear-gradient(135deg, #0a3558, #0b4f86 55%, #1d6aa3);
   padding: 24px;
   overflow-x: hidden;
 }
-.login-panel { width: 100%; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr); gap: 24px; color: #fff; }
+.login-panel { width: 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr); gap: 24px; color: #fff; }
 .login-logo-wrap {
   display: inline-flex;
   background: #fff;
@@ -467,6 +473,8 @@ code { background: #eef3f8; padding: 1px 6px; border-radius: 4px; }
     grid-template-columns: 1fr;
   }
   .logo-row img { width: 64px; height: 64px; }
+  .login-logo { height: 88px; }
+  .login-brand h1 { font-size: 26px; }
   .welcome-banner { font-size: 14px; }
   .chart-wide { grid-column: auto; }
   .app { display: block; }
