@@ -38,6 +38,49 @@ function hashParts() {
   return { page: page, params: params };
 }
 
+function navIcon(name) {
+  const icons = {
+    dashboard: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>',
+    kpi: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V10m7 9V5m7 14v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    audit: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16H7z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 9h4M10 13h4M10 17h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    sumber: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v12H5z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10h8M8 14h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    storyboard: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6v10H4zm10 0h6v10h-6z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>',
+    notifikasi: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2H4.5L6 16z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>',
+    tetapan: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 4.5v2.2M12 17.3v2.2M4.5 12h2.2M17.3 12h2.2M6.4 6.4l1.6 1.6M16 16l1.6 1.6M17.6 6.4 16 8M8 16l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
+  };
+  return icons[name] || "";
+}
+
+function mytParts() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kuala_Lumpur",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+  const value = {};
+  parts.forEach(function (part) { value[part.type] = part.value; });
+  return value;
+}
+
+function greetingKey() {
+  const hour = Number(mytParts().hour);
+  if (hour < 12) return "greet.morning";
+  if (hour < 15) return "greet.afternoon";
+  if (hour < 19) return "greet.evening";
+  return "greet.night";
+}
+
+function yearEndText() {
+  const today = mytParts();
+  const start = Date.UTC(Number(today.year), Number(today.month) - 1, Number(today.day));
+  const end = Date.UTC(2026, 11, 31);
+  const days = Math.round((end - start) / 86400000);
+  return days >= 0 ? t("dashboard.year_end", { days: String(days) }) : t("dashboard.year_end_done");
+}
+
 function userInitials(nama) {
   const parts = String(nama || "").trim().split(/\s+/).filter(Boolean);
   let letters = "";
@@ -133,13 +176,13 @@ function layout(user, portal, title, active, body, query) {
           <span>${h(t("year"))}</span>
         </div>
         <nav>
-          <a class="${active === "dashboard" ? "active" : ""}" href="#dashboard">${h(t("nav.dashboard"))}</a>
-          <a class="${active === "kpi" ? "active" : ""}" href="#kpi">${h(t("nav.kpi"))}</a>
-          <a class="${active === "audit" ? "active" : ""}" href="#audit">${h(t("nav.audit"))}</a>
-          <a class="${active === "sumber" ? "active" : ""}" href="#sumber">${h(t("nav.sumber"))}</a>
-          <a class="${active === "storyboard" ? "active" : ""}" href="#storyboard">${h(t("nav.storyboard"))}</a>
-          <a class="${active === "notifikasi" ? "active" : ""}" href="#notifikasi">${h(t("nav.notifikasi"))}</a>
-          <a class="${active === "tetapan" ? "active" : ""}" href="#tetapan">${h(t("nav.settings"))}</a>
+          <a class="${active === "dashboard" ? "active" : ""}" href="#dashboard">${navIcon("dashboard")}<span>${h(t("nav.dashboard"))}</span></a>
+          <a class="${active === "kpi" ? "active" : ""}" href="#kpi">${navIcon("kpi")}<span>${h(t("nav.kpi"))}</span></a>
+          <a class="${active === "audit" ? "active" : ""}" href="#audit">${navIcon("audit")}<span>${h(t("nav.audit"))}</span></a>
+          <a class="${active === "sumber" ? "active" : ""}" href="#sumber">${navIcon("sumber")}<span>${h(t("nav.sumber"))}</span></a>
+          <a class="${active === "storyboard" ? "active" : ""}" href="#storyboard">${navIcon("storyboard")}<span>${h(t("nav.storyboard"))}</span></a>
+          <a class="${active === "notifikasi" ? "active" : ""}" href="#notifikasi">${navIcon("notifikasi")}<span>${h(t("nav.notifikasi"))}</span></a>
+          <a class="${active === "tetapan" ? "active" : ""}" href="#tetapan">${navIcon("tetapan")}<span>${h(t("nav.settings"))}</span></a>
         </nav>
       </aside>
       <div class="content">
@@ -201,37 +244,62 @@ function layout(user, portal, title, active, body, query) {
 function renderDashboard(portal) {
   const meta = portal.meta;
   const ringkas = portal.ringkasan;
+  const below = portal.kpi.filter(function (item) { return Number(item.skor) < 100; });
+  const wins = portal.kpi.filter(function (item) { return Number(item.skor) >= 100; });
+  const focusCards = below.map(function (item) {
+    return `
+      <article class="focus-card">
+        <div class="kpi-head">
+          <span class="tag">KPI ${h(item.no)}</span>
+          <span class="pill ${scoreClass(item.skor)}">${Number(item.skor).toFixed(2)}%</span>
+        </div>
+        <h3>${h(item.nama)}</h3>
+        <p>${h(item.tindakan)}</p>
+        <a class="btn" href="#kpi?no=${h(item.no)}">${h(t("dashboard.open_kpi"))}</a>
+      </article>
+    `;
+  }).join("");
+  const winChips = wins.map(function (item) {
+    return `<a class="win-chip" href="#kpi?no=${h(item.no)}"><strong>100%</strong><span>${h(item.nama)}</span></a>`;
+  }).join("");
   const kpiCards = portal.kpi.map(function (item) {
     return `
-      <article class="card kpi-card">
+      <a class="card kpi-card" href="#kpi?no=${h(item.no)}">
         <div class="kpi-head">
           <span class="tag">KPI ${h(item.no)}</span>
           <span class="pill ${scoreClass(item.skor)}">${h(item.status)}</span>
         </div>
         <h3>${h(item.nama)}</h3>
         <p class="muted">${h(item.sasaran)}</p>
-        <div class="bar"><span style="width: ${Math.min(100, Number(item.skor))}%"></span></div>
+        <div class="bar"><span class="${scoreClass(item.skor)}" style="width: ${Math.min(100, Number(item.skor))}%"></span></div>
         <p><strong class="${scoreClass(item.skor)}">${Number(item.skor).toFixed(2)}%</strong> · ${h(item.aktual)}</p>
-      </article>
+      </a>
     `;
   }).join("");
   const auditRows = portal.audit_2026.slice(0, 5).map(function (row) {
     return `<tr><td>${h(row.aktiviti)}</td><td>${h(row.tarikh)}</td><td><span class="pill ${statusClass(row.status)}">${h(row.status)}</span></td><td>${h(row.sumber)}</td></tr>`;
   }).join("");
   const steps = storyboardSteps().map(function (step) {
-    return `<li><strong>${h(step.no)}. ${h(step.title)}</strong><span>${h(step.text)}</span></li>`;
+    return `<li><strong>${h(step.no)}</strong><span>${h(step.title)}</span></li>`;
   }).join("");
   return `
-    <section class="hero">
+    <section class="hero hero-rich">
       <div>
-        <p class="brand-kicker">${h(t("dashboard.hello", { name: currentUser().nama }))}</p>
+        <p class="brand-kicker">${h(t(greetingKey()))} · ${h(t("dashboard.hello", { name: currentUser().nama }))}</p>
         <h2>${h(t("dashboard.heading"))}</h2>
         <p>${h(t("dashboard.summary", { score: Number(meta.skor_keseluruhan).toFixed(2) }))}</p>
+        <p class="year-chip">${h(yearEndText())}</p>
       </div>
-      <div class="score-ring">
+      <div class="score-ring" style="--score: ${Math.min(100, Number(meta.skor_keseluruhan))}">
         <span>${Number(meta.skor_keseluruhan).toFixed(2)}%</span>
         <small>${h(t("dashboard.score"))}</small>
       </div>
+    </section>
+    <section class="quick-grid" aria-label="${h(t("dashboard.quick"))}">
+      <a class="quick-card" href="#kpi"><strong>${h(t("dashboard.quick.kpi"))}</strong><span>${h(t("nav.kpi"))}</span></a>
+      <a class="quick-card" href="#audit"><strong>${h(t("dashboard.quick.audit"))}</strong><span>${h(t("nav.audit"))}</span></a>
+      <a class="quick-card" href="#notifikasi"><strong>${h(t("dashboard.quick.notice"))}</strong><span>${h(t("nav.notifikasi"))}</span></a>
+      <a class="quick-card" href="#cari"><strong>${h(t("dashboard.quick.search"))}</strong><span>${h(t("search"))}</span></a>
     </section>
     <div class="stats">
       <div class="stat"><strong>${h(meta.bil_kpi)}</strong>${h(t("dashboard.kpi_count"))}</div>
@@ -239,17 +307,32 @@ function renderDashboard(portal) {
       <div class="stat"><strong class="bad">${h(ringkas.di_bawah)}</strong>${h(t("dashboard.below"))}</div>
       <div class="stat"><strong>${h(ringkas.aduan_selesai)}/${h(ringkas.aduan_diterima)}</strong>${h(t("dashboard.complaints"))}</div>
     </div>
-    <section class="card">
-      <h2>${h(t("dashboard.storyboard"))}</h2>
-      <p class="muted">${h(t("dashboard.storyboard_lead"))}</p>
-      <ol class="story-mini">${steps}</ol>
-      <p><a class="btn" href="#storyboard">${h(t("dashboard.open_storyboard"))}</a></p>
+    <section class="focus-panel">
+      <div class="section-head">
+        <div>
+          <h2>${h(t("dashboard.focus"))}</h2>
+          <p class="muted">${h(t("dashboard.focus_lead"))}</p>
+        </div>
+      </div>
+      <div class="focus-grid">${focusCards}</div>
+    </section>
+    <section class="card wins-card">
+      <h2>${h(t("dashboard.wins"))}</h2>
+      <p class="muted">${h(t("dashboard.wins_lead"))}</p>
+      <div class="win-row">${winChips}</div>
     </section>
     <h2>${h(t("dashboard.eight_kpi"))}</h2>
     <div class="kpi-grid">${kpiCards}</div>
+    <section class="card">
+      <h2>${h(t("dashboard.storyboard"))}</h2>
+      <p class="muted">${h(t("dashboard.storyboard_lead"))}</p>
+      <ol class="story-strip">${steps}</ol>
+      <p><a class="btn" href="#storyboard">${h(t("dashboard.open_storyboard"))}</a></p>
+    </section>
     <h2>${h(t("dashboard.audit_watch"))}</h2>
     <div class="table-wrap"><table><thead><tr><th>${h(t("th.activity"))}</th><th>${h(t("th.date"))}</th><th>${h(t("th.status"))}</th><th>${h(t("th.source"))}</th></tr></thead><tbody>${auditRows}</tbody></table></div>
     <p><a class="btn" href="#audit">${h(t("dashboard.view_audit"))}</a></p>
+    <p class="return-note">${h(t("dashboard.return"))}</p>
   `;
 }
 

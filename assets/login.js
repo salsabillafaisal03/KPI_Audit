@@ -22,6 +22,28 @@ function renderLogin(portal, error) {
         <p class="brand-kicker">${t("dbkl")}</p>
         <h1>${t("welcome")}</h1>
         <p>${t("welcome_sub")}</p>
+        <div class="login-live">
+          <div>
+            <small>${t("login.live")}</small>
+            <strong>${Number(portal.meta && portal.meta.skor_keseluruhan || 0).toFixed(2)}%</strong>
+          </div>
+          <div>
+            <small>${t("updated")}</small>
+            <strong>${portal.meta && portal.meta.dikemas_kini || ""}</strong>
+          </div>
+          <div>
+            <small>${t("dashboard.below")}</small>
+            <strong>${t("login.attention", { count: String(portal.ringkasan && portal.ringkasan.di_bawah || 0) })}</strong>
+          </div>
+        </div>
+        <div class="login-why">
+          <p class="brand-kicker">${t("login.why")}</p>
+          <ul>
+            <li>${t("login.why1")}</li>
+            <li>${t("login.why2")}</li>
+            <li>${t("login.why3")}</li>
+          </ul>
+        </div>
       </div>
       <form class="login-card" id="login-form">
         <h2>${t("login.title")}</h2>
