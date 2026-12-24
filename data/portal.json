@@ -1,0 +1,282 @@
+{
+  "meta": {
+    "tajuk": "Portal KPI dan Audit JPM 2026",
+    "organisasi": "Jabatan Pengurusan Maklumat, Dewan Bandaraya Kuala Lumpur",
+    "tahun": 2026,
+    "tempoh_laporan": "Januari–September 2026",
+    "dikemas_kini": "22 Disember 2026",
+    "skor_keseluruhan": 95.95,
+    "bil_kpi": 8,
+    "bil_staf_kursus": 91,
+    "sumber_kpi": "Slaid dalaman KPI JPM 2026 Jan-Dis v1",
+    "intranet": "https://intranet.dbkl.gov.my",
+    "portal_rasmi": "https://www.dbkl.gov.my"
+  },
+  "ringkasan": {
+    "on_target": 5,
+    "di_bawah": 3,
+    "aduan_selesai": 210,
+    "aduan_diterima": 210,
+    "belanja_pct": 78.47,
+    "skor_belanja": 82.61
+  },
+  "kpi": [
+    {
+      "no": 1,
+      "nama": "Kursus 5 hari setahun",
+      "kra": "Sumber Organisasi Optimum",
+      "sasaran": "100% warga hadir 5 hari kursus setahun",
+      "aktual": "85/91 staf",
+      "skor": 93.41,
+      "status": "Di bawah sasaran",
+      "kekerapan": "Tahunan",
+      "bukti": "BT jika kurang 100%. Formula 85/91 × 100%.",
+      "tindakan": "Lengkapkan 6 staf yang belum mencapai 5 hari kursus sebelum tutup tahun 2026."
+    },
+    {
+      "no": 2,
+      "nama": "Aduan awam dalam 14 hari",
+      "kra": "Customer Focus",
+      "sasaran": "Sekurang-kurangnya 90% aduan diselesaikan setiap bulan",
+      "aktual": "210/210 aduan",
+      "skor": 100,
+      "status": "Melebihi sasaran",
+      "kekerapan": "Bulanan",
+      "bukti": "Jan–Sep 2026: semua aduan selesai dalam 14 hari. Oktober–Disember belum dikemas kini pada slaid.",
+      "tindakan": "Kekalkan pemantauan bulanan dan masukkan angka Oktober–Disember."
+    },
+    {
+      "no": 3,
+      "nama": "Prestasi perbelanjaan",
+      "kra": "Integriti, Akauntabiliti dan Telus",
+      "sasaran": "Sekurang-kurangnya 95% peruntukan dibelanjakan",
+      "aktual": "Belanja 78.47% sehingga 30 Sep 2026; skor KPI 82.61%",
+      "skor": 82.61,
+      "status": "Di bawah sasaran",
+      "kekerapan": "Suku tahun",
+      "bukti": "Peruntukan pindaan RM111,295,400. Belanja RM87,338,850. 95% sasaran = RM105,730,630.",
+      "tindakan": "Percepatkan belanja suku keempat, khususnya peruntukan sistem yang masih 73.04%."
+    },
+    {
+      "no": 4,
+      "nama": "Bayaran PB1.4",
+      "kra": "Integriti, Akauntabiliti dan Telus",
+      "sasaran": "Selesai pada Mei 2026",
+      "aktual": "2/2 item selesai",
+      "skor": 100,
+      "status": "On target",
+      "kekerapan": "Ikut tarikh",
+      "bukti": "Adobe Creative Cloud 12 bulan dan Penyelenggaraan Komprehensif CMS KLFOSS 2 tahun.",
+      "tindakan": "Simpan bukti bayaran untuk semakan audit."
+    },
+    {
+      "no": 5,
+      "nama": "Pemeriksaan aset alih",
+      "kra": "Integriti, Akauntabiliti dan Telus",
+      "sasaran": "100% aset diperiksa; laporan akhir selewat-lewatnya 30 November",
+      "aktual": "91.55% pada KEW.PA-13 bertarikh 10 Julai 2026",
+      "skor": 91.55,
+      "status": "Di bawah sasaran",
+      "kekerapan": "Suku tahun",
+      "bukti": "Pemeriksaan suku ketiga. Bilangan aset tidak dinyatakan pada slaid.",
+      "tindakan": "Siapkan baki pemeriksaan dan laporan akhir sebelum 30 November 2026."
+    },
+    {
+      "no": 6,
+      "nama": "IT Hygiene",
+      "kra": "Penyampaian Perkhidmatan",
+      "sasaran": "Sekurang-kurangnya 4 program setahun",
+      "aktual": "4 siri pada 8, 13, 23 dan 30 April 2026",
+      "skor": 100,
+      "status": "On target",
+      "kekerapan": "Tahunan",
+      "bukti": "Rujukan Dasar Keselamatan ICT (DKICT) DBKL.",
+      "tindakan": "Arkibkan senarai kehadiran keempat-empat siri."
+    },
+    {
+      "no": 7,
+      "nama": "Smart Tree Inventory",
+      "kra": "Pendigitalan",
+      "sasaran": "Siap dalam 7 bulan",
+      "aktual": "Wajaran 100%, 23 Februari–22 September 2026",
+      "skor": 100,
+      "status": "On target",
+      "kekerapan": "Ikut projek",
+      "bukti": "URS 20%, Pembangunan 40%, UAT 10%, PAT 10%, Latihan 10%, FAT 10%.",
+      "tindakan": "Kekalkan dokumentasi serahan projek."
+    },
+    {
+      "no": 8,
+      "nama": "Pelan Strategik Pendigitalan DBKL 2026–2030",
+      "kra": "Pendigitalan",
+      "sasaran": "Siap dalam 7 bulan",
+      "aktual": "Laporan awal, interim dan akhir selesai",
+      "skor": 100,
+      "status": "On target",
+      "kekerapan": "Ikut projek",
+      "bukti": "Portal rasmi DBKL mengemas kini dokumen PSP pada 6 Oktober 2026.",
+      "tindakan": "Pantau pelaksanaan 85% yang ditetapkan Pelan Strategik DBKL 2021–2030, berbeza daripada skor penyediaan dokumen."
+    }
+  ],
+  "aduan_bulanan": [
+    {"bulan": "Jan", "diterima": 30, "selesai": 30, "status": "lengkap"},
+    {"bulan": "Feb", "diterima": 26, "selesai": 26, "status": "lengkap"},
+    {"bulan": "Mac", "diterima": 10, "selesai": 10, "status": "lengkap"},
+    {"bulan": "Apr", "diterima": 54, "selesai": 54, "status": "lengkap"},
+    {"bulan": "Mei", "diterima": 10, "selesai": 10, "status": "lengkap"},
+    {"bulan": "Jun", "diterima": 29, "selesai": 29, "status": "lengkap"},
+    {"bulan": "Jul", "diterima": 29, "selesai": 29, "status": "lengkap"},
+    {"bulan": "Ogo", "diterima": 7, "selesai": 7, "status": "lengkap"},
+    {"bulan": "Sep", "diterima": 15, "selesai": 15, "status": "lengkap"},
+    {"bulan": "Okt", "diterima": null, "selesai": null, "status": "belum dikemas kini"},
+    {"bulan": "Nov", "diterima": null, "selesai": null, "status": "belum dikemas kini"},
+    {"bulan": "Dis", "diterima": null, "selesai": null, "status": "belum dikemas kini"}
+  ],
+  "bajet": {
+    "tarikh": "30 September 2026",
+    "baris": [
+      {"perkara": "Mengurus", "asal": 63343200, "pindaan": 59126600, "belanja": 48213865, "pct": 81.54, "baki": 10912735},
+      {"perkara": "Pukal", "asal": 8144500, "pindaan": 5637000, "belanja": 5139107, "pct": 91.17, "baki": 497893},
+      {"perkara": "Sistem", "asal": 43621600, "pindaan": 46531800, "belanja": 33985878, "pct": 73.04, "baki": 12545922},
+      {"perkara": "Pembangunan (subjumlah)", "asal": 51766100, "pindaan": 52168800, "belanja": 39124985, "pct": 75.00, "baki": 13043815},
+      {"perkara": "Jumlah A+B", "asal": 115109300, "pindaan": 111295400, "belanja": 87338850, "pct": 78.47, "baki": 23956550}
+    ]
+  },
+  "smart_tree": [
+    {"fasa": "URS", "wajaran": 20, "mula": "21/2/2026", "tamat": "27/4/2026"},
+    {"fasa": "Pembangunan", "wajaran": 40, "mula": "9/3/2026", "tamat": "31/7/2026"},
+    {"fasa": "UAT", "wajaran": 10, "mula": "3/8/2026", "tamat": "21/8/2026"},
+    {"fasa": "PAT", "wajaran": 10, "mula": "22/8/2026", "tamat": "7/9/2026"},
+    {"fasa": "Latihan", "wajaran": 10, "mula": "8/9/2026", "tamat": "11/9/2026"},
+    {"fasa": "FAT", "wajaran": 10, "mula": "14/9/2026", "tamat": "22/9/2026"}
+  ],
+  "psp": [
+    {"peringkat": "Pelan Pengurusan Projek dan Laporan Awal", "wajaran": 30, "status": "Selesai"},
+    {"peringkat": "Laporan Interim", "wajaran": 40, "status": "Selesai"},
+    {"peringkat": "Laporan Akhir dan Laporan Eksekutif", "wajaran": 30, "status": "Selesai"}
+  ],
+  "audit_2026": [
+    {
+      "id": "A2026-01",
+      "jenis": "ISMS",
+      "aktiviti": "Perancangan Audit Dalam ISMS DBKL JPPPB 2026",
+      "tarikh": "Tahun 2026",
+      "status": "Dokumen perancangan ada",
+      "pemilik": "JPPPB / juruaudit dalam ISMS",
+      "sumber": "Fail dalaman PERANCANGAN AUDIT DALAM ISMS DBKL JPPPB 2026",
+      "catatan": "Pelan audit dalaman unit. Dapatan NCR/OFI belum diekstrak ke portal ini."
+    },
+    {
+      "id": "A2026-02",
+      "jenis": "ISMS",
+      "aktiviti": "Aktiviti juruaudit MS ISO/ISMS",
+      "tarikh": "1–21 September 2026",
+      "status": "Direkod",
+      "pemilik": "Jabatan Pengurusan Maklumat",
+      "sumber": "Penyata tuntutan elaun juruaudit dalaman",
+      "catatan": "Rekod aktiviti juruaudit bagi tempoh September 2026. Bukan laporan dapatan audit."
+    },
+    {
+      "id": "A2026-03",
+      "jenis": "ISO",
+      "aktiviti": "Pensijilan MS ISO 27001:2022, 37001:2016 dan 9001:2015",
+      "tarikh": "Status sijil 2025, dipantau sepanjang 2026",
+      "status": "Berkuat kuasa",
+      "pemilik": "DBKL",
+      "sumber": "https://www.dbkl.gov.my/info-korporat/pensijilan-ms-iso",
+      "catatan": "Portal rasmi DBKL menyenaraikan tiga sijil MS-ISO yang masih dipaparkan."
+    },
+    {
+      "id": "A2026-04",
+      "jenis": "JAD",
+      "aktiviti": "Rancangan Audit Tahunan Jabatan Audit Dalam 2026",
+      "tarikh": "Disediakan selewat-lewatnya 31 Disember tahun sebelumnya",
+      "status": "Rujuk intranet",
+      "pemilik": "Jabatan Audit Dalam",
+      "sumber": "Portal Intranet DBKL dan piagam pelanggan JAD",
+      "catatan": "RAT terperinci biasanya diedarkan secara dalaman. Portal awam tidak menerbitkan RAT 2026."
+    },
+    {
+      "id": "A2026-05",
+      "jenis": "ICT",
+      "aktiviti": "Pemantauan projek ICT JPM sebagai auditi JAD",
+      "tarikh": "Sepanjang 2026",
+      "status": "Berterusan",
+      "pemilik": "JPM / JAD",
+      "sumber": "Laporan Tahunan DBKL 2024: Pengauditan Keberkesanan Pelaksanaan Projek-projek ICT DBKL, auditi JPM",
+      "catatan": "Pada 2024 JAD melaksanakan satu tajuk Audit ICT dengan auditi JPM. Status susulan 2026 perlu disemak di SAPs atau intranet."
+    },
+    {
+      "id": "A2026-06",
+      "jenis": "Kewangan",
+      "aktiviti": "Indeks Akauntabiliti dan pengurusan kewangan PTJ",
+      "tarikh": "Kitaran tahunan",
+      "status": "Rujuk SAPs / intranet",
+      "pemilik": "Jabatan Audit Dalam",
+      "sumber": "Laporan Tahunan DBKL 2024",
+      "catatan": "Pada 2024, 37 PTJ mencapai tahap Cemerlang 5 bintang. Keputusan 2026 belum diterbitkan di portal awam."
+    },
+    {
+      "id": "A2026-07",
+      "jenis": "Aset",
+      "aktiviti": "Pemeriksaan aset alih KEW.PA",
+      "tarikh": "10 Julai 2026; laporan akhir 30 November 2026",
+      "status": "91.55% siap",
+      "pemilik": "Jabatan Pengurusan Maklumat",
+      "sumber": "Slaid KPI 2026 dan borang KEW.PA-13",
+      "catatan": "Pemeriksaan aset ialah kawalan dalaman yang lazim disemak semasa audit pengurusan aset."
+    },
+    {
+      "id": "A2026-08",
+      "jenis": "MKSP",
+      "aktiviti": "Mesyuarat Kajian Semula Pengurusan ISO QMS dan ISMS",
+      "tarikh": "Kitaran hujung tahun; tarikh 2026 belum disahkan di portal awam",
+      "status": "Belum disahkan",
+      "pemilik": "Pengurusan atasan DBKL",
+      "sumber": "Laporan Tahunan DBKL 2023 dan 2024",
+      "catatan": "MKSP diadakan pada Disember 2023/Januari 2024 dan 12 Disember 2024. Tarikh 2026 perlu disemak di intranet."
+    }
+  ],
+  "audit_rujukan": [
+    {"tahun": "2023", "aktiviti": "Audit Pemantauan ISO QMS dan ISMS oleh SIRIM", "tarikh": "13–17 Februari 2023", "sumber": "Laporan Tahunan DBKL 2023"},
+    {"tahun": "2023", "aktiviti": "Audit Dalam ISO QMS dan ISMS", "tarikh": "7–18 Ogos 2023", "sumber": "Laporan Tahunan DBKL 2023"},
+    {"tahun": "2023", "aktiviti": "Kursus Juruaudit Dalam ISO ISMS", "tarikh": "16–17 Ogos 2023", "sumber": "Laporan Tahunan DBKL 2023"},
+    {"tahun": "2023–24", "aktiviti": "MKSP ISO QMS dan ISMS", "tarikh": "12, 14, 26 Disember 2023; 4 Januari 2024", "sumber": "Laporan Tahunan DBKL 2023"},
+    {"tahun": "2024", "aktiviti": "Bengkel Juruaudit Dalaman ISO ISMS", "tarikh": "14–16 Ogos 2024", "sumber": "Laporan Tahunan DBKL 2024"},
+    {"tahun": "2024", "aktiviti": "Audit Pemantauan ABMS oleh SIRIM", "tarikh": "2–6 September 2024", "sumber": "Laporan Tahunan DBKL 2024"},
+    {"tahun": "2024", "aktiviti": "Audit Dalam ISO QMS dan ISMS", "tarikh": "7–18 Oktober 2024", "sumber": "Laporan Tahunan DBKL 2024"},
+    {"tahun": "2024", "aktiviti": "MKSP ISO QMS dan ISMS", "tarikh": "12 Disember 2024", "sumber": "Laporan Tahunan DBKL 2024"},
+    {"tahun": "2024", "aktiviti": "Audit ICT: Keberkesanan Pelaksanaan Projek-projek ICT DBKL", "tarikh": "Tahun 2024", "sumber": "Laporan Tahunan DBKL 2024, auditi JPM"},
+    {"tahun": "2024", "aktiviti": "Penarafan Indeks Akauntabiliti 25 Jabatan dan 1 PPT", "tarikh": "6 Ogos 2024, MJKA Bil. 3/2024", "sumber": "Laporan Tahunan DBKL 2024"}
+  ],
+  "jad_2024": {
+    "tajuk_audit": 21,
+    "pecahan": [
+      {"jenis": "Audit Prestasi", "bil": 2},
+      {"jenis": "Audit Penampilan", "bil": 4},
+      {"jenis": "Audit Susulan", "bil": 2},
+      {"jenis": "Audit Penyata Kewangan", "bil": 4},
+      {"jenis": "Audit ICT", "bil": 1},
+      {"jenis": "Audit Konsultansi", "bil": 3},
+      {"jenis": "Audit Khas", "bil": 5}
+    ],
+    "ai": "37 PTJ mencapai Cemerlang 5 bintang pada 2024"
+  },
+  "piagam_jad": [
+    "Menyediakan Rancangan Audit Tahunan selewat-lewatnya 31 Disember setiap tahun.",
+    "Memaparkan penemuan audit prestasi kepada pelanggan audit dalam tempoh 14 hari selepas Exit Conference.",
+    "Mengemukakan Laporan Audit Khas dalam tempoh 3 bulan dari arahan Pengarah.",
+    "Mengadakan Mesyuarat Jawatankuasa Audit sebanyak 4 kali setahun."
+  ],
+  "sumber_rasmi": [
+    {"tajuk": "Portal Intranet DBKL", "url": "https://intranet.dbkl.gov.my", "guna": "Sumber dalaman untuk RAT, dapatan audit, dan pekeliling staf. Capaian biasanya terhad kepada rangkaian DBKL."},
+    {"tajuk": "Portal Rasmi DBKL", "url": "https://www.dbkl.gov.my", "guna": "Portal awam rasmi Dewan Bandaraya Kuala Lumpur."},
+    {"tajuk": "Jabatan Audit Dalam", "url": "https://www.dbkl.gov.my/jabatan/jabatan-audit-dalam", "guna": "Fungsi, piagam dan direktori JAD."},
+    {"tajuk": "Jabatan Pengurusan Maklumat", "url": "https://www.dbkl.gov.my/jabatan/jabatan-pengurusan-dan-teknologi-maklumat", "guna": "Latar belakang, fungsi dan direktori JPM."},
+    {"tajuk": "Pensijilan MS-ISO", "url": "https://www.dbkl.gov.my/info-korporat/pensijilan-ms-iso", "guna": "Sijil ISMS, ABMS dan QMS."},
+    {"tajuk": "Penerbitan dan Laporan", "url": "https://www.dbkl.gov.my/penerbitan-dan-laporan", "guna": "Laporan tahunan dan pelan strategik."},
+    {"tajuk": "Laporan Tahunan DBKL 2024", "url": "https://www.dbkl.gov.my/files/laporan-tahunan-dbkl-2024.pdf", "guna": "KPI JAD, RAT 2024, kalendar audit ISO dan Audit ICT JPM."},
+    {"tajuk": "Laporan Tahunan DBKL 2023", "url": "https://www.dbkl.gov.my/files/laporan-tahunan-dbkl-2023_final.pdf", "guna": "Kalendar audit 2023 dan fungsi Unit Perkhidmatan Intranet."},
+    {"tajuk": "Pelan Strategik Pendigitalan 2026–2030", "url": "https://www.dbkl.gov.my/penerbitan-dan-laporan/pelan-strategik-pendigitalan-dewan-bandaraya-kuala-lumpur-2026-2030", "guna": "Dokumen PSP yang dikemas kini 6 Oktober 2026."}
+  ]
+}

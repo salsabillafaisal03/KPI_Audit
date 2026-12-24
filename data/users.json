@@ -1,0 +1,16 @@
+{
+  "nota": "No. gaji di bawah ialah akaun portal percubaan. Kemaskini dengan no. gaji sebenar staf JPM apabila senarai HR tersedia. Semua staf menggunakan kata laluan yang sama.",
+  "users": [
+    {"no_gaji": "20260001", "nama": "Pegawai JPM", "jawatan": "Staf", "bahagian": "Jabatan Pengurusan Maklumat", "peranan": "staf"},
+    {"no_gaji": "20260002", "nama": "Muhamad Azwal Bin Ab. Azis", "jawatan": "Pengarah F14", "bahagian": "Jabatan Pengurusan Maklumat", "peranan": "pengurusan"},
+    {"no_gaji": "20260003", "nama": "Hajah Umi Zurina Binti Mohd Loky", "jawatan": "Timbalan Pengarah Kanan F13", "bahagian": "Jabatan Pengurusan Maklumat", "peranan": "pengurusan"},
+    {"no_gaji": "20260004", "nama": "Abdullah Radzuan Bin Abdul Rani", "jawatan": "Timbalan Pengarah Aplikasi Strategik F12", "bahagian": "Bahagian Pembangunan Aplikasi Strategik", "peranan": "pengurusan"},
+    {"no_gaji": "20260005", "nama": "Johan bin Ibrahim", "jawatan": "Timbalan Pengarah Infrastruktur F12", "bahagian": "Bahagian Pengurusan Data, Rangkaian dan Sokongan Teknikal", "peranan": "pengurusan"},
+    {"no_gaji": "20260006", "nama": "Hajah Siti Noor Binti Haji Hamzah", "jawatan": "Timbalan Pengarah Aplikasi Sokongan F12", "bahagian": "Bahagian Pembangunan Aplikasi Sokongan", "peranan": "pengurusan"},
+    {"no_gaji": "20260007", "nama": "Ts. Zeti Akhtar Binti Salim", "jawatan": "Peg. Teknologi Maklumat F10", "bahagian": "Jabatan Pengurusan Maklumat", "peranan": "staf"},
+    {"no_gaji": "20260008", "nama": "Mohd Nazri Bin Zainal", "jawatan": "Pen. Akauntan W5", "bahagian": "Unit Kewangan", "peranan": "staf"},
+    {"no_gaji": "20260009", "nama": "Mohd Yuskhalilie bin Yunus", "jawatan": "Pen. Peg. Tadbir N5", "bahagian": "Unit Pentadbiran", "peranan": "staf"},
+    {"no_gaji": "20260010", "nama": "Nor Azlin Binti Abd Rashid", "jawatan": "Setiausaha Pejabat N6", "bahagian": "Pejabat Pengarah", "peranan": "staf"},
+    {"no_gaji": "00000001", "nama": "Pentadbir Portal", "jawatan": "Urus setia KPI dan Audit", "bahagian": "Unit Polisi ICT", "peranan": "pentadbir"}
+  ]
+}
