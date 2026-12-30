@@ -20,9 +20,21 @@
       app.classList.remove("collapsed");
       localStorage.setItem("sidebar-collapsed", "0");
     }
-    if (box) box.hidden = !box.hidden;
-    btn?.classList.toggle("is-open", box ? !box.hidden : false);
-    btn?.setAttribute("aria-expanded", box && !box.hidden ? "true" : "false");
+    const open = box ? !box.classList.contains("is-open") : false;
+    box?.classList.toggle("is-open", open);
+    btn?.classList.toggle("is-open", open);
+    btn?.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.querySelector("[data-toggle='prestasi']")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const box = document.getElementById("prestasi-sub");
+    const wrap = document.querySelector(".nav-prestasi");
+    const btn = document.querySelector("[data-toggle='prestasi']");
+    const open = box ? !box.classList.contains("is-open") : false;
+    box?.classList.toggle("is-open", open);
+    wrap?.classList.toggle("is-open", open);
+    btn?.setAttribute("aria-expanded", open ? "true" : "false");
   });
 
   document.querySelectorAll("[data-drop]").forEach((btn) => {
@@ -233,7 +245,7 @@
     timer = setTimeout(async () => {
       const res = await fetch("api-search.php?q=" + encodeURIComponent(q));
       const data = await res.json();
-      suggest.innerHTML = (data.items || []).map((d) => `<a href="dokumen.php?id=${d.id}"><strong>${d.title}</strong><br><small>${d.category} · ${d.year} · ${d.version}</small></a>`).join("") + `<a href="carian.php?q=${encodeURIComponent(q)}">Lihat semua keputusan</a>`;
+      suggest.innerHTML = (data.items || []).map((d) => `<a href="dokumen.php?id=${d.id}"><strong>${d.title}</strong><br><small>${d.category} Â· ${d.year} Â· ${d.version}</small></a>`).join("") + `<a href="carian.php?q=${encodeURIComponent(q)}">Lihat semua keputusan</a>`;
       suggest.hidden = false;
     }, 180);
   });
@@ -306,16 +318,16 @@
     if (bars) {
       bars.innerHTML = data.items.map((k) => {
         const color = k.status === "achieved" ? "#10B981" : k.status === "near" ? "#F59E0B" : k.status === "missed" ? "#EF4444" : "#94A3B8";
-        return `<div class="kpi-row"><header><span>${k.code} – ${k.name}</span><strong style="color:${color}">${k.value ?? "—"}%</strong></header><div class="bar"><span style="width:${Math.min(k.value || 0, 100)}%;background:${color}"></span></div><small>Sasaran ${k.target}% · Pemberat ${k.weight}</small></div>`;
+        return `<div class="kpi-row"><header><span>${k.code} â€“ ${k.name}</span><strong style="color:${color}">${k.value ?? "â€”"}%</strong></header><div class="bar"><span style="width:${Math.min(k.value || 0, 100)}%;background:${color}"></span></div><small>Sasaran ${k.target}% Â· Pemberat ${k.weight}</small></div>`;
       }).join("");
     }
     drawDonut(document.getElementById("donut"), [data.summary.achieved, data.summary.near, data.summary.missed], ["#10B981", "#F59E0B", "#EF4444"]);
     drawBars(document.getElementById("bars"), data.groups.map((g) => g.group), data.groups.map((g) => g.pencapaian), ["#2563EB", "#8B5CF6", "#06B6D4", "#10B981", "#F59E0B"]);
     const legend = kpiRoot.querySelector("[data-kpi-legend]");
-    if (legend) legend.innerHTML = data.groups.map((g) => `<span>${g.group} · ${g.pencapaian}%</span>`).join("");
+    if (legend) legend.innerHTML = data.groups.map((g) => `<span>${g.group} Â· ${g.pencapaian}%</span>`).join("");
     drawLine(document.getElementById("trend"), data.trend.map((t) => t.year), data.trend.map((t) => t.pencapaian || 0));
     const stamp = kpiRoot.querySelector("[data-kpi-updated]");
-    if (stamp) stamp.textContent = data.lastUpdated ? new Date(data.lastUpdated).toLocaleString("ms-MY") : "—";
+    if (stamp) stamp.textContent = data.lastUpdated ? new Date(data.lastUpdated).toLocaleString("ms-MY") : "â€”";
   };
   if (kpiRoot) {
     const yearSel = document.getElementById("tahun");
@@ -329,6 +341,17 @@
     setInterval(load, 4000);
   }
 
+  document.querySelector("[data-toggle-share]")?.addEventListener("click", () => {
+    const box = document.getElementById("tech-share");
+    if (box) box.hidden = !box.hidden;
+  });
+  document.querySelectorAll("[data-focus-comment]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const input = document.getElementById("komen-" + btn.getAttribute("data-focus-comment"));
+      input?.focus();
+    });
+  });
+
   document.querySelectorAll("[data-action]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const body = new FormData();
@@ -339,4 +362,4 @@
       if (res.ok) location.reload();
     });
   });
-  })();
+})();
