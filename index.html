@@ -3,12 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Log masuk · Portal KPI dan Audit JPM 2026</title>
-  <link rel="stylesheet" href="assets/app.css?v=20261224d">
-  <script src="assets/i18n.js"></script>
+  <title>Log Masuk · Portal Rujukan Audit JPM</title>
+  <link rel="icon" href="assets/dbkl-logo.png">
+  <link rel="stylesheet" href="assets/app.css?v=20261230h">
 </head>
-<body class="login-body">
-  <div class="login-shell" id="login-root"></div>
-  <script src="assets/login.js?v=20261224d"></script>
+<body class="loginx-body" data-page="login">
+  <main class="loginx">
+    <section class="loginx-visual" data-login-carousel aria-roledescription="karusel" aria-label="Panorama Kuala Lumpur">
+      <div class="loginx-slides">
+        <div class="loginx-slide is-active" data-login-slide>
+          <div class="loginx-photo" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Dewan-Bandaraya-Kuala-Lumpur-20070218-015.jpg');background-position:52% 38%" role="img" aria-label="Menara DBKL dan panorama Kuala Lumpur"></div>
+        </div>
+        <div class="loginx-slide" data-login-slide>
+          <div class="loginx-photo" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Kuala_Lumpur_Skyline_at_dusk.jpg');background-position:22% 38%" role="img" aria-label="KLCC dan Menara Kuala Lumpur ketika senja"></div>
+        </div>
+        <div class="loginx-slide" data-login-slide>
+          <div class="loginx-photo" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Kl-skyline-at-night-2022.jpg');background-position:14% 58%" role="img" aria-label="Panorama Kuala Lumpur pada waktu malam"></div>
+        </div>
+      </div>
+      <div class="loginx-shade"></div>
+      <div class="loginx-glow" aria-hidden="true"></div>
+      <div class="loginx-grid" aria-hidden="true"></div>
+      <div class="loginx-spark" aria-hidden="true"></div>
+      <div class="loginx-copy">
+        <p class="loginx-kicker">Selamat Datang Ke</p>
+        <h1>Portal Rujukan<br>Audit JPM</h1>
+        <p class="loginx-motto">Memperkasa Integriti, Memacu Kecemerlangan.</p>
+        <p class="loginx-lead">Platform rujukan berpusat bagi pengurusan audit, kualiti, inovasi dan pemantauan prestasi jabatan.</p>
+      </div>
+      <div class="loginx-visual-foot">
+        <div class="loginx-controls">
+          <div class="loginx-dots" role="tablist" aria-label="Pilih gambar latar">
+            <button type="button" class="loginx-dot is-active" data-login-dot="0" aria-label="Gambar 1"></button>
+            <button type="button" class="loginx-dot" data-login-dot="1" aria-label="Gambar 2"></button>
+            <button type="button" class="loginx-dot" data-login-dot="2" aria-label="Gambar 3"></button>
+          </div>
+          <button type="button" class="loginx-pause" data-login-pause aria-label="Jeda gambar latar" aria-pressed="false">
+            <span data-login-pause-icon></span>
+          </button>
+        </div>
+        <p>Dewan Bandaraya Kuala Lumpur<br>Kegunaan Dalaman Sahaja</p>
+      </div>
+    </section>
+    <section class="loginx-panel">
+      <div class="loginx-card">
+        <div class="loginx-brand">
+          <img src="assets/dbkl-logo.png" alt="Logo rasmi Dewan Bandaraya Kuala Lumpur" class="loginx-logo">
+          <h2>Selamat Kembali!</h2>
+          <p>Sila log masuk untuk mengakses Portal Rujukan Audit JPM.</p>
+        </div>
+        <div class="alert" data-login-error hidden></div>
+        <form data-login-form>
+          <label class="loginx-field">ID Pengguna
+            <span class="loginx-input">
+              <input id="identifier" name="identifier" placeholder="ID atau e-mel rasmi" autocomplete="username" required>
+            </span>
+          </label>
+          <label class="loginx-field">Kata Laluan
+            <span class="loginx-input">
+              <input id="password" type="password" name="password" placeholder="Masukkan kata laluan" autocomplete="current-password" required>
+              <button type="button" data-toggle-pw aria-label="Papar atau sembunyikan kata laluan">Lihat</button>
+            </span>
+          </label>
+          <p class="loginx-forgot"><a href="lupa-kata-laluan.html">Lupa Kata Laluan?</a></p>
+          <button class="loginx-submit" type="submit">Log Masuk</button>
+        </form>
+        <p class="loginx-internal">Akaun demonstrasi: JPM1001 · DemoJPM2026</p>
+        <p class="loginx-internal">Kegunaan Dalaman Sahaja</p>
+      </div>
+    </section>
+  </main>
+  <script src="assets/app.js?v=20261230c"></script>
+  <script src="pages.js?v=20261230b"></script>
 </body>
 </html>

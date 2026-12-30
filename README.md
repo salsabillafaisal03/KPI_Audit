@@ -1,25 +1,30 @@
-# Portal KPI dan Audit JPM 2026
+# Portal Rujukan Audit JPM
 
-Portal staf Jabatan Pengurusan Maklumat, DBKL untuk melihat progress KPI dan audit sepanjang tahun 2026.
+Portal rujukan dalaman berasaskan PHP untuk XAMPP. Versi awam GitHub Pages turut disediakan supaya pautan boleh dibuka di luar rangkaian pejabat.
 
 ## Pautan awam
 
-https://salsabillafaisal03.github.io/KPI_Audit/
+- Repositori: https://github.com/salsabillafaisal03/KPI_Audit
+- Laman awam: https://salsabillafaisal03.github.io/KPI_Audit/
 
-Buka pautan itu di Google Chrome atau pelayar lain.
+GitHub Pages menjalankan versi HTML. Portal PHP penuh kekal di XAMPP.
 
-## Log masuk staf
+## Cara menjalankan di komputer ini
 
-- No. Gaji: `20260001`
-- Kata laluan: `JPM2026`
+1. Pastikan Apache dan PHP XAMPP sedang berjalan.
+2. Di komputer ini, buka http://localhost/portal_audit/
+3. Di telefon, buka pautan rangkaian komputer ini, contohnya http://172.20.12.25/portal_audit/
 
-Semua staf menggunakan kata laluan yang sama. Pentadbir: `00000001`.
+Telefon dan komputer mesti guna WiFi yang sama. localhost hanya berfungsi pada komputer ini.
 
-## Kemudahan portal
+## Akaun demonstrasi
 
-- Logo Kementerian Wilayah Persekutuan dan DBKL
-- Ucapan selamat datang, pilihan Bahasa Melayu / English, dan ruang Search
-- Iklan ayat bergerak bagi KPI tertinggi
-- Storyboard aliran staf menggunakan portal
-- Tetapan kemudahan pengguna
-- Notifikasi sistem melalui loceng portal
+| ID | Peranan |
+| --- | --- |
+| JPM1001 | Pentadbir |
+| JPM2001 | Pegawai Pengurus Maklumat |
+| JPM3001 | Warga JPM |
+
+Kata laluan: DemoJPM2026
+
+Data simulasi disimpan dalam data/store.json dan dijana secara automatik pada lawatan pertama. Fail .env dan data/store.json tidak dimuat naik ke GitHub.
